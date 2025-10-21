@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Card Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Memory Card Game</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="label">Moves:</span>
+                    <span id="moves" class="value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Time:</span>
+                    <span id="timer" class="value">0:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="label">Pairs:</span>
+                    <span id="pairs" class="value">0/8</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-board" id="gameBoard">
+            <!-- Cards will be dynamically generated here -->
+        </div>
+
+        <div class="controls">
+            <button id="resetBtn" class="btn">New Game</button>
+        </div>
+
+        <div id="winModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Congratulations!</h2>
+                <p>You won!</p>
+                <p class="win-stats">
+                    <strong>Moves:</strong> <span id="finalMoves"></span><br>
+                    <strong>Time:</strong> <span id="finalTime"></span>
+                </p>
+                <button id="playAgainBtn" class="btn">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
