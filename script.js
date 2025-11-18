@@ -7,8 +7,49 @@ let timer = 0;
 let timerInterval = null;
 let gameStarted = false;
 
-// Card symbols (emojis)
-const symbols = ['🎮', '🎯', '🎨', '🎭', '🎪', '🎸', '🎺', '🎹'];
+// Speaker data for Code with Claude 2025
+const speakers = [
+    {
+        name: 'Dario Amodei',
+        title: 'CEO at Anthropic',
+        image: 'https://cdn.prod.website-files.com/67ed58c92cfedc451ebbbca1/689a240f28a630c1b560618f_Anthropic-dario-amodei.jpg'
+    },
+    {
+        name: 'Mike Krieger',
+        title: 'CPO at Anthropic',
+        image: 'https://cdn.prod.website-files.com/67ed58c92cfedc451ebbbca1/682b6f5d7523a6c9c498f5e5_mike-krieger.jpg'
+    },
+    {
+        name: 'Cat Wu',
+        title: 'Product Manager at Anthropic',
+        image: 'https://cdn.prod.website-files.com/67ed58c92cfedc451ebbbca1/682420637566e243aa62dbe7_cat-wu.webp'
+    },
+    {
+        name: 'Dianne Penn',
+        title: 'Head of Product Management (Research)',
+        image: 'https://cdn.prod.website-files.com/67ed58c92cfedc451ebbbca1/6823ec2b06cb0a301cc32905_dianne-penn.jpg'
+    },
+    {
+        name: 'Michael Gerstenhaber',
+        title: 'Head of Product Management',
+        image: 'https://cdn.prod.website-files.com/67ed58c92cfedc451ebbbca1/6823eac7933aa2d7082571a8_michael-gerstenhaber.webp'
+    },
+    {
+        name: 'Boris Cherny',
+        title: 'Member of Technical Staff',
+        image: 'https://cdn.prod.website-files.com/67ed58c92cfedc451ebbbca1/68242073ba5cbaf37d851202_boris-cherny.webp'
+    },
+    {
+        name: 'Beyang Liu',
+        title: 'Co-founder & CTO at Sourcegraph',
+        image: 'https://cdn.prod.website-files.com/67ed58c92cfedc451ebbbca1/682b7dd6c1abaedea9dc595c_beyang-liu.jpg'
+    },
+    {
+        name: 'Danny Wu',
+        title: 'Head of AI Products at Canva',
+        image: 'https://cdn.prod.website-files.com/67ed58c92cfedc451ebbbca1/682b7e9ae7fddf368670399b_danny-wu.jpg'
+    }
+];
 
 // DOM elements
 const gameBoard = document.getElementById('gameBoard');
@@ -41,15 +82,15 @@ function initGame() {
     updateStats();
 
     // Create card pairs
-    const cardPairs = [...symbols, ...symbols];
+    const cardPairs = [...speakers, ...speakers];
 
     // Shuffle cards
     shuffleArray(cardPairs);
 
     // Create card elements
     gameBoard.innerHTML = '';
-    cardPairs.forEach((symbol, index) => {
-        const card = createCard(symbol, index);
+    cardPairs.forEach((speaker, index) => {
+        const card = createCard(speaker, index);
         cards.push(card);
         gameBoard.appendChild(card.element);
     });
@@ -59,19 +100,22 @@ function initGame() {
 }
 
 // Create a card element
-function createCard(symbol, index) {
+function createCard(speaker, index) {
     const cardElement = document.createElement('div');
     cardElement.className = 'card';
     cardElement.dataset.index = index;
 
     cardElement.innerHTML = `
-        <div class="card-face card-front">${symbol}</div>
+        <div class="card-face card-front">
+            <img src="${speaker.image}" alt="${speaker.name}" class="speaker-avatar">
+            <div class="speaker-name">${speaker.name}</div>
+        </div>
         <div class="card-face card-back"></div>
     `;
 
     const card = {
         element: cardElement,
-        symbol: symbol,
+        speaker: speaker,
         flipped: false,
         matched: false
     };
@@ -119,7 +163,7 @@ function handleCardClick(card) {
 function checkMatch() {
     const [card1, card2] = flippedCards;
 
-    if (card1.symbol === card2.symbol) {
+    if (card1.speaker.name === card2.speaker.name) {
         // Match found
         card1.matched = true;
         card2.matched = true;
@@ -131,7 +175,7 @@ function checkMatch() {
         flippedCards = [];
 
         // Check if game is won
-        if (matchedPairs === symbols.length) {
+        if (matchedPairs === speakers.length) {
             setTimeout(winGame, 500);
         }
     } else {
@@ -157,7 +201,7 @@ function startTimer() {
 // Update stats display
 function updateStats() {
     movesDisplay.textContent = moves;
-    pairsDisplay.textContent = `${matchedPairs}/${symbols.length}`;
+    pairsDisplay.textContent = `${matchedPairs}/${speakers.length}`;
 
     const minutes = Math.floor(timer / 60);
     const seconds = timer % 60;
